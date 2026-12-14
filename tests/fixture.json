@@ -1,0 +1,36 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com/post/1"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_reader": {
+      "success": true,
+      "title": "예시 글",
+      "markdown": "# 예시 글\n\n본문입니다.",
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "예시 글"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com/post/1",
+      "제목": "예시 글",
+      "글자 수": 14,
+      "저장 파일": "out\\web-to-markdown_https_example.com_post_1.md",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_reader"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/post/1",
+    "format": "markdown",
+    "max_chars": "20000"
+  }
+}

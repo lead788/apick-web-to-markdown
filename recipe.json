@@ -1,0 +1,65 @@
+{
+  "id": "apick-web-to-markdown",
+  "bin": "web-to-markdown",
+  "title": "웹페이지 → 마크다운 저장",
+  "description": "URL 목록의 본문을 읽어 깔끔한 마크다운 파일로 저장합니다. 자료 수집·RAG 준비용입니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "max-chars",
+      "help": "본문 최대 글자 수",
+      "default": "20000"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_reader",
+      "params": {
+        "url": "{input}",
+        "format": "markdown",
+        "max_chars": "{opt.max-chars}"
+      },
+      "saveText": {
+        "path": [
+          "markdown",
+          "content"
+        ],
+        "ext": "md"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ]
+    },
+    {
+      "name": "글자 수",
+      "path": [
+        "markdown",
+        "content"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "sum",
+      "col": "글자 수",
+      "title": "총 글자 수"
+    }
+  ]
+}
