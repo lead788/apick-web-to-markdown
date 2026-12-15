@@ -525,7 +525,7 @@ def _fail_status(v):
 
 
 def run_step(client, step, ctx):
-    params = resolve_tpl(step.get("params") or {}, ctx) or {}
+    params = {k: v for k, v in (resolve_tpl(step.get("params") or {}, ctx) or {}).items() if v != ""}
     files = resolve_tpl(step.get("files") or {}, ctx) or {}
     endpoint = resolve_tpl(step["endpoint"], ctx)
     return client.call(endpoint, method=step.get("method", "POST"), params=params, files=files,
