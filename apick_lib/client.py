@@ -142,6 +142,9 @@ class ApickClient:
             body = json.loads(raw.decode("utf-8")) if raw else None
         except Exception:
             body = None
+        # 자막처럼 본문 자체가 텍스트인 정상 응답은 {text} 로 감싼다.
+        if body is None and ok and raw and raw.strip() and "json" not in ctype:
+            return {"data": {"text": raw.decode("utf-8", "replace")}, "cost": None}
         if body is None:
             raise ApickError("예상하지 못한 응답입니다 (HTTP %d)." % status, status=status, code="APICK_INVALID_RESPONSE")
         d = body.get("data") if isinstance(body, dict) else None

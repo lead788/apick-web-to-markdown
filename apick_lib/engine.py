@@ -195,7 +195,7 @@ def pick_chain(data, path):
             else:
                 cur = None
                 break
-        if cur is not None:
+        if cur is not None and cur != "":
             return cur
     return deep_pick(data, plain) if plain else None
 
@@ -526,6 +526,10 @@ def _fail_status(v):
 
 def run_step(client, step, ctx):
     params = {k: v for k, v in (resolve_tpl(step.get("params") or {}, ctx) or {}).items() if v != ""}
+    # 쉼표 등으로 받은 목록 옵션을 서버가 받는 줄바꿈 목록으로 바꾼다.
+    for _k, _sep in (step.get("splitParams") or {}).items():
+        if _k in params:
+            params[_k] = "\n".join(x.strip() for x in str(params[_k]).split(_sep) if x.strip())
     files = resolve_tpl(step.get("files") or {}, ctx) or {}
     endpoint = resolve_tpl(step["endpoint"], ctx)
     return client.call(endpoint, method=step.get("method", "POST"), params=params, files=files,
